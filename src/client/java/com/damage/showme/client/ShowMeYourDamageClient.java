@@ -1,5 +1,6 @@
 package com.damage.showme.client;
 
+import com.damage.showme.client.data.ModDataAttachment;
 import com.damage.showme.client.network.ModPayloadReceiver;
 import com.damage.showme.client.render.ModRendering;
 import net.fabricmc.api.ClientModInitializer;
@@ -11,5 +12,6 @@ public class ShowMeYourDamageClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		ModRendering.register();
 		ModPayloadReceiver.register();
+		ModDataAttachment.register();
 	}
 }
