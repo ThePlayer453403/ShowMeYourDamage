@@ -1,6 +1,6 @@
 # Show me your damage
 
-在Minecraft中添加了伤害数字和血条(WIP)
+在Minecraft中添加了伤害数字和血条
 
 ---
 
@@ -21,9 +21,9 @@ DamageNumber.send(level, position, 伤害文字);
 
 可以根据不同的伤害类型自定义伤害数字的颜色
 
-```json
-// data/<伤害类型的命名空间>/showmeyourdamage/damage_color/<伤害类型名称>.json
+```python
+# data/<伤害类型的命名空间>/showmeyourdamage/damage_color/<伤害类型名称>.json
 {
-  "color": 4294967295 // 颜色信息: 转换为10进制的16进制颜色代码，如#ffffffff对应4294967295
+  "color": 4294967295 # 颜色信息: 转换为10进制的16进制颜色代码，如#ffffffff对应4294967295
 }
 ```
