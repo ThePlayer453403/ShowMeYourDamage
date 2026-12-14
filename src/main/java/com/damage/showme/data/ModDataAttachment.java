@@ -6,7 +6,7 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 
 public class ModDataAttachment {
     public static AttachmentType<Float> GRADIENT = AttachmentRegistry.create(ShowMeYourDamage.id("gradient"));
-    public static AttachmentType<Boolean> PREVENT_NEXT_NUMBER = AttachmentRegistry.create(ShowMeYourDamage.id("prevent_next_number"));
+    public static AttachmentType<Integer> NEXT_DAMAGE_COLOR_OVERRIDE = AttachmentRegistry.create(ShowMeYourDamage.id("next_damage_color"));
 
     public static void register() {}
 }

@@ -18,11 +18,9 @@ public class LivingEntityMixin {
         if (!cir.getReturnValue()) {return;}
         LivingEntity self = (LivingEntity)(Object) this;
 
-        if (!self.getAttachedOrElse(ModDataAttachment.PREVENT_NEXT_NUMBER, false)) {
-            Vec3 position = self.position();
-            Vec3 numberPosition = new Vec3(position.x + Math.random() - 0.5, position.y + Math.random() + 1, position.z + Math.random() - 0.5);
-            DamageNumber.send(level, numberPosition, damage, DamageNumber.getColor(level, source));
-        }
-        self.setAttached(ModDataAttachment.PREVENT_NEXT_NUMBER, false);
+        Vec3 position = self.position();
+        Vec3 numberPosition = new Vec3(position.x + Math.random() - 0.5, position.y + Math.random() + 1, position.z + Math.random() - 0.5);
+        DamageNumber.send(level, numberPosition, damage, self.getAttachedOrElse(ModDataAttachment.NEXT_DAMAGE_COLOR_OVERRIDE, -1) == -1 ? DamageNumber.getColor(level, source) : self.getAttachedOrElse(ModDataAttachment.NEXT_DAMAGE_COLOR_OVERRIDE, -1));
+        self.setAttached(ModDataAttachment.NEXT_DAMAGE_COLOR_OVERRIDE, -1);
     }
 }
