@@ -1,6 +1,6 @@
 package com.damage.showme.client;
 
-import com.damage.showme.client.data.ModDataAttachment;
+import com.damage.showme.data.ModDataAttachment;
 import com.damage.showme.client.network.ModPayloadReceiver;
 import com.damage.showme.client.render.ModRendering;
 import net.fabricmc.api.ClientModInitializer;

@@ -1,5 +1,6 @@
 package com.damage.showme.mixin;
 
+import com.damage.showme.data.ModDataAttachment;
 import com.damage.showme.misc.DamageNumber;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
@@ -17,8 +18,11 @@ public class LivingEntityMixin {
         if (!cir.getReturnValue()) {return;}
         LivingEntity self = (LivingEntity)(Object) this;
 
-        Vec3 position = self.position();
-        Vec3 numberPosition = new Vec3(position.x + Math.random() - 0.5, position.y + Math.random() + 1, position.z + Math.random() - 0.5);
-        DamageNumber.send(level, numberPosition, damage, DamageNumber.getColor(level, source));
+        if (!self.getAttachedOrElse(ModDataAttachment.PREVENT_NEXT_NUMBER, false)) {
+            Vec3 position = self.position();
+            Vec3 numberPosition = new Vec3(position.x + Math.random() - 0.5, position.y + Math.random() + 1, position.z + Math.random() - 0.5);
+            DamageNumber.send(level, numberPosition, damage, DamageNumber.getColor(level, source));
+        }
+        self.setAttached(ModDataAttachment.PREVENT_NEXT_NUMBER, false);
     }
 }
